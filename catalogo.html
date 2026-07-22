@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo — GameHub</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎮 GameHub</a>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="subir.html">Subir juego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="section-title">Catálogo de juegos</h1>
+
+    <div class="ad-placeholder" data-slot="1111111111"></div>
+
+    <div class="filters">
+      <input type="text" id="search" placeholder="Buscar por título..." />
+      <select id="filter-genre">
+        <option value="">Todos los géneros</option>
+      </select>
+      <select id="filter-platform">
+        <option value="">Todas las plataformas</option>
+      </select>
+    </div>
+
+    <div class="game-grid" id="catalog-grid"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="ad-placeholder" data-slot="4444444444"></div>
+      <p>GameHub — sitio de prueba. Los datos se guardan solo en tu navegador (localStorage).</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/catalogo.js"></script>
+</body>
+</html>

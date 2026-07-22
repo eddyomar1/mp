@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle del juego — GameHub</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">🎮 GameHub</a>
+      <nav class="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="catalogo.html">Catálogo</a>
+        <a href="subir.html">Subir juego</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <p id="not-found" hidden>
+      Juego no encontrado. <a href="catalogo.html">Volver al catálogo</a>.
+    </p>
+
+    <div id="detail-content" class="detail-layout">
+      <div>
+        <img id="detail-image" class="detail-image" alt="" />
+        <h1 id="detail-title"></h1>
+        <div class="detail-meta">
+          <span class="badge" id="detail-genre"></span>
+          <span class="badge badge-outline" id="detail-platform"></span>
+          <span class="badge badge-outline" id="detail-year"></span>
+        </div>
+        <p class="detail-description" id="detail-description"></p>
+        <button class="btn btn-danger" id="delete-btn">Eliminar juego</button>
+      </div>
+
+      <aside>
+        <div class="ad-placeholder" data-slot="5555555555"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>GameHub — sitio de prueba. Los datos se guardan solo en tu navegador (localStorage).</p>
+    </div>
+  </footer>
+
+  <script src="js/store.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/detalle.js"></script>
+</body>
+</html>
