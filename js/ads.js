@@ -1,4 +1,4 @@
-const ADSENSE_CLIENT = "ca-pub-XXXXXXXXXXXXXXXX";
+const ADSENSE_CLIENT = "ca-pub-9159787908052653";
 
 function initAdSlot(el) {
   const slot = el.dataset.slot;

@@ -21,15 +21,10 @@ python3 -m http.server 8080
 
 ## Activar Google AdSense de verdad
 
-Ahora mismo los anuncios son placeholders. Para que se muestren anuncios reales:
+El publisher ID (`ca-pub-9159787908052653`) ya está cargado en el `<script>` de `adsbygoogle.js` de cada HTML, en `ADSENSE_CLIENT` (`js/ads.js`) y en `ads.txt`. Falta:
 
-1. Conseguí tu ID de publisher en AdSense (formato `ca-pub-XXXXXXXXXXXXXXXX`).
-2. Reemplazá `ca-pub-XXXXXXXXXXXXXXXX` en:
-   - El `<script>` de `adsbygoogle.js` en el `<head>` de cada archivo `.html`.
-   - La constante `ADSENSE_CLIENT` en `js/ads.js`.
-3. Creá los bloques de anuncio en tu panel de AdSense y reemplazá los `data-slot` placeholders (`1111111111`, `2222222222`, `3333333333`, `4444444444`, `5555555555`) en los `<div class="ad-placeholder">` de cada HTML con los IDs de slot reales.
-4. Actualizá `ads.txt` con tu publisher ID real (reemplazá `pub-0000000000000000`).
-5. Publicá el sitio en un dominio propio: AdSense necesita revisar y aprobar el dominio, y **no** muestra anuncios reales en `localhost` o abriendo el archivo directamente (`file://`).
+1. Creá los bloques de anuncio en tu panel de AdSense y reemplazá los `data-slot` placeholders (`1111111111`, `2222222222`, `3333333333`, `4444444444`, `5555555555`) en los `<div class="ad-placeholder">` de cada HTML con los IDs de slot reales.
+2. Publicá el sitio en un dominio propio: AdSense necesita revisar y aprobar el dominio, y **no** muestra anuncios reales en `localhost` o abriendo el archivo directamente (`file://`).
 
 ## Datos de ejemplo
 
