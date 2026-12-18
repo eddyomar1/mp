@@ -17,10 +17,21 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const form = document.getElementById("upload-form");
+  const submit = form.querySelector('button[type="submit"]');
   const feedback = document.getElementById("form-feedback");
+  let redirectTimer;
+
+  // Al volver con Atrás, el navegador puede restaurar el formulario ya enviado.
+  window.addEventListener("pagehide", () => clearTimeout(redirectTimer));
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    submit.disabled = false;
+    feedback.textContent = "";
+  });
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    if (submit.disabled) return;
 
     const title = document.getElementById("title").value.trim();
     const description = document.getElementById("description").value.trim();
@@ -35,19 +46,29 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const game = addGame({
-      title,
-      description,
-      genre,
-      platform,
-      year: year ? Number(year) : null,
-      imageUrl: imageUrl || null
-    });
+    let game;
+    try {
+      game = addGame({
+        title,
+        description,
+        genre,
+        platform,
+        year: year ? Number(year) : null,
+        imageUrl: imageUrl || null
+      });
+    } catch (error) {
+      feedback.textContent = error.name === "QuotaExceededError"
+        ? "No se pudo guardar el juego. Liberá espacio en el navegador y volvé a intentarlo."
+        : "No se pudo guardar el juego. Revisá los permisos de almacenamiento del navegador y volvé a intentarlo.";
+      feedback.className = "form-feedback form-feedback-error";
+      return;
+    }
 
+    submit.disabled = true;
     feedback.textContent = "¡Juego subido con éxito! Redirigiendo...";
     feedback.className = "form-feedback form-feedback-success";
 
-    setTimeout(() => {
+    redirectTimer = setTimeout(() => {
       window.location.href = "detalle.html?id=" + encodeURIComponent(game.id);
     }, 900);
   });
