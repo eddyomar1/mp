@@ -19,6 +19,12 @@ python3 -m http.server 8080
 - `subir.html` — formulario para agregar un juego (se guarda en localStorage).
 - `detalle.html?id=...` — ficha del juego, con opción de eliminarlo.
 
+## Comprobar el formulario de subida
+
+1. Completá los campos obligatorios con un título único. Hacé doble clic en **Subir juego** y presioná Enter enseguida. Debe abrirse la ficha y aparecer una sola copia al buscar el título en el catálogo.
+2. Volvé con **Atrás** desde la ficha. El botón debe estar habilitado y el aviso de redirección debe haber desaparecido.
+3. En un perfil de prueba, bloqueá el almacenamiento del sitio y probá otra subida. El formulario debe conservar los datos, mostrar un error y permitir reintentar. Al habilitar el almacenamiento, verificá que se pueda guardar el juego.
+
 ## Activar Google AdSense de verdad
 
 El publisher ID (`ca-pub-9159787908052653`) ya está cargado en el `<script>` de `adsbygoogle.js` de cada HTML, en `ADSENSE_CLIENT` (`js/ads.js`) y en `ads.txt`. Falta:
